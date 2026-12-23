@@ -50,6 +50,7 @@
 <div
 	class="pointer-events-none absolute z-10 h-8 min-h-max w-max min-w-max text-xs text-text opacity-0 transition-all"
 	bind:this={tooltip}
+	aria-hidden="true"
 >
 	<div class="size-full rounded-md bg-fg shadow-[0_2px_8px_rgba(0,0,0,0.08)]"><slot /></div>
 </div>

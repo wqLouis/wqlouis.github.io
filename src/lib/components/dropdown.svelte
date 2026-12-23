@@ -6,7 +6,7 @@
 		popOffset?: { x: number; y: number };
 		triggerClass?: string;
 		children: Snippet;
-		menu: Snippet;
+		menu: Snippet<[() => void]>;
 	}
 
 	let { popOffset = { x: 0, y: 0 }, triggerClass = '', children, menu }: Props = $props();
@@ -50,10 +50,14 @@
 
 	let isOpen = $state(false);
 
+	function close() {
+		closeHandler();
+		isOpen = false;
+	}
+
 	function toggle() {
 		if (isOpen) {
-			closeHandler();
-			isOpen = false;
+			close();
 		} else {
 			openHandler();
 			isOpen = true;
@@ -69,15 +73,22 @@
 
 		const handleClickOutside = (event: MouseEvent) => {
 			if (!trigger.contains(event.target as Node) && !dropdown.contains(event.target as Node)) {
-				closeHandler();
-				isOpen = false;
+				close();
+			}
+		};
+		const handleKey = (event: KeyboardEvent) => {
+			if (event.key === 'Escape' && isOpen) {
+				close();
+				trigger.focus();
 			}
 		};
 
 		document.addEventListener('click', handleClickOutside);
+		document.addEventListener('keydown', handleKey);
 
 		return () => {
 			document.removeEventListener('click', handleClickOutside);
+			document.removeEventListener('keydown', handleKey);
 		};
 	});
 </script>
@@ -94,15 +105,18 @@
 		bind:this={trigger}
 		class="flex cursor-pointer items-center justify-center rounded-md border border-transparent transition-all {triggerClass}"
 		aria-expanded={isOpen}
-		aria-haspopup="true"
+		aria-haspopup="menu"
 	>
 		{@render children()}
 	</button>
 
 	<div
 		bind:this={dropdown}
+		role="menu"
+		tabindex="-1"
+		inert={!isOpen}
 		class="pointer-events-none absolute z-10 flex min-w-max scale-95 flex-col rounded-md border border-border bg-fg text-text opacity-0 shadow-[0_2px_8px_rgba(0,0,0,0.08)] blur-xs transition-all"
 	>
-		{@render menu()}
+		{@render menu(close)}
 	</div>
 </div>

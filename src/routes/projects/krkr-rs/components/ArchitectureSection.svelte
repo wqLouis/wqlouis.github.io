@@ -169,6 +169,8 @@
 	onMount(() => {
 		if (prefersReducedMotion.current) return;
 
+		// the diagram only exists on a desk — a phone gets the plain list
+		const desk = window.matchMedia('(min-width: 1024px)');
 		let frame = 0;
 
 		const step = () => {
@@ -232,8 +234,33 @@
 			frame = requestAnimationFrame(step);
 		};
 
-		frame = requestAnimationFrame(step);
-		return () => cancelAnimationFrame(frame);
+		const start = () => {
+			if (!frame && desk.matches) frame = requestAnimationFrame(step);
+		};
+		const stop = () => {
+			if (frame) cancelAnimationFrame(frame);
+			frame = 0;
+		};
+		const onChange = () => {
+			if (desk.matches) {
+				start();
+				return;
+			}
+			stop();
+			nodes.forEach((node, i) => {
+				node.x = COLUMN_X;
+				node.y = 64 + i * REST;
+				node.vx = 0;
+				node.vy = 0;
+			});
+		};
+
+		desk.addEventListener('change', onChange);
+		start();
+		return () => {
+			stop();
+			desk.removeEventListener('change', onChange);
+		};
 	});
 
 	function stringPath(a: Node, b: Node) {
@@ -279,7 +306,91 @@
 		</div>
 
 		<div class="mt-10" use:reveal={{ delay: 120 }}>
-			<div bind:this={stage} class="krkr-stage relative flex min-w-0" class:is-open={open}>
+			<!-- below desk size the diagram becomes a plain list of its layers:
+		     every row is readable on a phone and the detail opens in place -->
+			<div class="flex flex-col gap-3 lg:hidden">
+				{#each layers as layer, i (layer.name)}
+					{@const active = open && linkIndex === i}
+					<div
+						class="overflow-hidden rounded-lg border bg-fg/70 transition-colors {active
+							? 'border-text/45'
+							: 'border-border'}"
+					>
+						<button
+							type="button"
+							class="flex min-h-11 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left"
+							aria-expanded={active}
+							aria-controls="arch-layer-{i}"
+							onclick={() => select(i)}
+						>
+							<span class="flex size-6 shrink-0 items-center justify-center">
+								<span
+									class="size-2 rounded-full {layer.tone === 'clay'
+										? 'bg-[var(--accent-clay)]'
+										: layer.tone === 'sand'
+											? 'bg-[var(--accent-sand)]'
+											: 'bg-[var(--accent-pine)]'}"
+								></span>
+							</span>
+							<span class="min-w-0 flex-1">
+								<span class="block text-sm font-medium tracking-wider text-text">{layer.name}</span>
+								<span
+									class="mt-0.5 block text-[10px] font-light tracking-[0.22em] text-text/70 uppercase"
+									>{layer.kind}</span
+								>
+							</span>
+							<span class="font-mono text-[10px] text-text/70">0{i + 1}</span>
+							<span
+								class="icon-[heroicons--chevron-down-20-solid] size-4 shrink-0 text-text/70 transition-transform duration-200 {active
+									? 'rotate-180'
+									: ''}"
+							></span>
+						</button>
+
+						{#if active}
+							<div id="arch-layer-{i}" class="border-t border-border/50 px-4 py-4">
+								<p class="text-xs leading-relaxed tracking-wide text-text/75">{layer.desc}</p>
+								<dl class="mt-4 space-y-1.5 font-mono text-[10px] tracking-wide text-text/70">
+									<div class="flex justify-between gap-3">
+										<dt>TYPE</dt>
+										<dd class="text-right text-text">{layer.kind}</dd>
+									</div>
+									<div class="flex justify-between gap-3">
+										<dt>UNITS</dt>
+										<dd class="text-right text-text">{layer.deps}</dd>
+									</div>
+									<div class="flex justify-between gap-3">
+										<dt>FLOW</dt>
+										<dd class="text-right text-text">↓ dependency</dd>
+									</div>
+								</dl>
+							</div>
+						{/if}
+					</div>
+				{/each}
+
+				<div class="rounded-lg border border-dashed border-border bg-fg/40 px-4 py-3">
+					<div class="flex items-center gap-3">
+						<span class="flex size-6 shrink-0 items-center justify-center">
+							<span class="size-2 rounded-full bg-[var(--accent-pine)] opacity-70"></span>
+						</span>
+						<span class="min-w-0 flex-1">
+							<span class="block text-sm font-medium tracking-wider text-text">{root.name}</span>
+							<span
+								class="mt-0.5 block text-[10px] font-light tracking-[0.22em] text-text/70 uppercase"
+								>{root.kind}</span
+							>
+						</span>
+						<span class="font-mono text-[10px] text-text/70">PIN</span>
+					</div>
+				</div>
+			</div>
+
+			<div
+				bind:this={stage}
+				class="krkr-stage relative hidden min-w-0 lg:flex"
+				class:is-open={open}
+			>
 				<!-- the inspection panel lives outside the view, in its own slot -->
 				<div bind:this={slot} class="krkr-slot">
 					<div class="krkr-panel" style="height: {panelHeight}px">
@@ -292,7 +403,7 @@
 											{layer.name}
 										</span>
 										<span
-											class="flex items-center gap-1 text-[9px] tracking-[0.18em] text-text/40 uppercase"
+											class="flex items-center gap-1 text-[9px] tracking-[0.18em] text-text/70 uppercase"
 										>
 											<span class="size-1.5 animate-pulse rounded-full bg-[var(--accent-sand)]"
 											></span>
@@ -306,7 +417,7 @@
 										{layer.desc}
 									</p>
 
-									<div class="mt-3 space-y-1 font-mono text-[10px] tracking-wide text-text/45">
+									<div class="mt-3 space-y-1 font-mono text-[10px] tracking-wide text-text/70">
 										<div class="flex justify-between gap-3">
 											<span>TYPE</span>
 											<span class="text-right text-text/70">{layer.kind}</span>
@@ -321,7 +432,7 @@
 										</div>
 									</div>
 
-									<div class="mt-3 flex items-center gap-1 text-[10px] text-text/40">
+									<div class="mt-3 flex items-center gap-1 text-[10px] text-text/70">
 										<span>{'█'.repeat(6)}</span>
 										<span class="animate-pulse">▍</span>
 									</div>
@@ -572,17 +683,22 @@
 		opacity: 0;
 		filter: blur(8px);
 		transform: translate(-110%, -50%);
+		/* hidden while closed so it leaves no box outside the stage */
+		visibility: hidden;
 		transition:
 			height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
 			opacity 0.35s ease,
 			filter 0.35s ease,
-			transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+			transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+			visibility 0s linear 0.45s;
 	}
 
 	.krkr-stage.is-open .krkr-panel {
+		visibility: visible;
 		opacity: 1;
 		filter: blur(0);
 		transform: translate(0, -50%);
+		transition-delay: 0s;
 	}
 
 	.krkr-panel-clip {
@@ -640,29 +756,6 @@
 	@keyframes krkr-undraw {
 		to {
 			stroke-dashoffset: 1;
-		}
-	}
-
-	@media (max-width: 1023px) {
-		/* no room for a side panel — it becomes a sheet over the view */
-		.krkr-stage.is-open .krkr-slot {
-			width: 0;
-		}
-
-		.krkr-stage.is-open {
-			gap: 0;
-		}
-
-		.krkr-panel {
-			top: auto;
-			bottom: 12px;
-			left: 12px;
-			width: calc(100% - 24px);
-			transform: translateY(16px);
-		}
-
-		.krkr-stage.is-open .krkr-panel {
-			transform: translateY(0);
 		}
 	}
 

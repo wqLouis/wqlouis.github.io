@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Tween } from 'svelte/motion';
+	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 
 	let { value = 0, suffix = '', label = '' } = $props();
@@ -13,7 +13,8 @@
 		const observer = new IntersectionObserver(
 			(entries) => {
 				if (entries.some((entry) => entry.isIntersecting)) {
-					tween.set(value);
+					if (prefersReducedMotion.current) tween.set(value, { duration: 0 });
+					else tween.set(value);
 					observer.disconnect();
 				}
 			},
@@ -30,5 +31,5 @@
 	>
 		{Math.round(tween.current)}{suffix}
 	</span>
-	<span class="text-[10px] font-light tracking-[0.22em] text-text/45 uppercase">{label}</span>
+	<span class="text-[10px] font-light tracking-[0.22em] text-text/70 uppercase">{label}</span>
 </div>

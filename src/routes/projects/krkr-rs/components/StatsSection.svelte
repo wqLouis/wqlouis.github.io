@@ -14,10 +14,10 @@
 <section class="border-y border-border/50 bg-fg/60">
 	<div class="mx-auto w-full max-w-6xl px-6 py-12 md:px-10 md:py-16">
 		<div class="mb-10 flex items-baseline justify-between" use:reveal>
-			<h2 class="text-xs font-light tracking-[0.28em] text-text/55 uppercase">
+			<h2 class="text-xs font-light tracking-[0.28em] text-text/70 uppercase">
 				{m.krkr_stats_title()}
 			</h2>
-			<span class="text-[10px] font-light tracking-[0.22em] text-text/30 uppercase">2026</span>
+			<span class="text-[10px] font-light tracking-[0.22em] text-text/70 uppercase">2026</span>
 		</div>
 
 		<div class="grid grid-cols-2 gap-8 md:grid-cols-4">

@@ -132,6 +132,11 @@
 	});
 </script>
 
+<svelte:head>
+	<title>{title}</title>
+	{#if description}<meta name="description" content={description} />{/if}
+</svelte:head>
+
 <section class="min-h-screen bg-bg text-text">
 	<header class="sticky top-0 z-30 border-b border-border bg-bg">
 		<div class="mx-auto max-w-4xl px-4 py-4 sm:px-6 lg:px-8">
@@ -141,7 +146,7 @@
 				<div class="flex-1">
 					<h1 class="text-2xl font-light tracking-wider text-text">{title}</h1>
 					<div
-						class="flex flex-wrap items-center gap-4 text-xs font-light tracking-wide text-text/60"
+						class="flex flex-wrap items-center gap-4 text-xs font-light tracking-wide text-text/75"
 					>
 						<div class="flex items-center gap-1">
 							<span class="icon-[heroicons--calendar-20-solid] size-4"></span>
@@ -157,7 +162,7 @@
 								<div class="flex flex-wrap gap-1">
 									{#each tags as tag (tag)}
 										<span
-											class="rounded-full border border-border px-2 py-0.5 text-[11px] font-light tracking-wider text-text/50"
+											class="rounded-full border border-border px-2 py-0.5 text-[11px] font-light tracking-wider text-text/70"
 											>{tag}</span
 										>
 									{/each}
@@ -173,10 +178,17 @@
 				</div>
 			</div>
 		</div>
+		<!-- reading progress on narrow screens where the side rail is put away -->
+		<div class="pointer-events-none absolute inset-x-0 bottom-0 h-px xl:hidden">
+			<div
+				class="h-full bg-[var(--accent-clay)] transition-[width] duration-75 ease-out"
+				style="width: {scrollProgress * 100}%"
+			></div>
+		</div>
 	</header>
 
 	<div
-		class="fixed top-1/2 right-4 z-40 -translate-y-1/2 opacity-100 transition-opacity duration-300"
+		class="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 opacity-100 transition-opacity duration-300 xl:block"
 	>
 		<div class="flex flex-col items-center gap-1 rounded-lg border border-border bg-fg/90 p-2">
 			<div class="relative h-64 w-min">
@@ -221,14 +233,14 @@
 		</BlogContent>
 	</div>
 
-	<footer class="mt-[25vh] border-t border-border py-8">
+	<footer class="mt-[25vh] border-t border-border pt-8 pb-32">
 		<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 			<div class="flex flex-col items-center justify-between gap-6 md:flex-row">
 				<div class="text-center md:text-left">
-					<p class="text-xs font-light tracking-wide text-text/50">
+					<p class="text-xs font-light tracking-wide text-text/70">
 						© {new Date().getFullYear()} Wqlouis's blog. All rights reserved.
 					</p>
-					<p class="mt-1 text-[11px] font-light tracking-wide text-text/40">
+					<p class="mt-1 text-[11px] font-light tracking-wide text-text/70">
 						Built with SvelteKit & Tailwind CSS
 					</p>
 				</div>
@@ -236,14 +248,14 @@
 				<div class="flex items-center gap-4">
 					<a
 						href={resolve('/')}
-						class="text-xs text-text/50 transition-all hover:text-text"
+						class="inline-flex min-h-11 items-center text-xs text-text/70 transition-all hover:text-text"
 						title="Home"
 					>
 						Home
 					</a>
 					<a
 						href={resolve('/blogs')}
-						class="text-xs text-text/50 transition-all hover:text-text"
+						class="inline-flex min-h-11 items-center text-xs text-text/70 transition-all hover:text-text"
 						title="All Blogs"
 					>
 						Blogs
@@ -252,7 +264,7 @@
 						href="https://github.com"
 						target="_blank"
 						rel="noopener noreferrer"
-						class="text-xs text-text/50 transition-all hover:text-text"
+						class="inline-flex min-h-11 items-center text-xs text-text/70 transition-all hover:text-text"
 						title="GitHub"
 					>
 						GitHub
@@ -261,7 +273,7 @@
 			</div>
 
 			<div class="mt-6 text-center">
-				<p class="text-[11px] font-light tracking-wide text-text/40">
+				<p class="text-[11px] font-light tracking-wide text-text/70">
 					Last updated: {new Date().toLocaleDateString('en-US', {
 						year: 'numeric',
 						month: 'long',

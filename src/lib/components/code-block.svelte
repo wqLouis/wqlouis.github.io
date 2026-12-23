@@ -29,7 +29,7 @@
 
 <div class="flex flex-col overflow-hidden rounded-lg border border-border bg-fg/30">
 	<div class="flex h-9 items-center border-b border-border/20 px-4">
-		<span class="text-[11px] font-light tracking-wider text-text/40">{lang}</span>
+		<span class="text-[11px] font-light tracking-wider text-text/70">{lang}</span>
 		<button
 			title={copied ? 'Copied!' : 'Copy to clipboard'}
 			onclick={copyToClipboard}
@@ -37,13 +37,13 @@
 			aria-label={copied ? 'Code copied to clipboard' : 'Copy code to clipboard'}
 		>
 			{#if copied}
-				<span class="icon-[heroicons--check-20-solid] size-3.5 text-text/50"></span>
+				<span class="icon-[heroicons--check-20-solid] size-3.5 text-text/70"></span>
 			{:else}
-				<span class="icon-[heroicons--square-2-stack-16-solid] size-3.5 text-text/40"></span>
+				<span class="icon-[heroicons--square-2-stack-16-solid] size-3.5 text-text/70"></span>
 			{/if}
 		</button>
 	</div>
-	<div class="p-4 font-mono text-sm text-text/60">
+	<div class="p-4 font-mono text-sm text-text/75">
 		{#each lines as code, i (i)}
 			<div class="py-0.5">
 				<span>{code}</span>

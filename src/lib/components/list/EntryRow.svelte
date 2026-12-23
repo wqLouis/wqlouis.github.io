@@ -63,7 +63,7 @@
 
 		{#if formattedDate}
 			<time
-				class="text-[10px] font-light tracking-[0.22em] text-text/40 uppercase md:hidden"
+				class="text-[10px] font-light tracking-[0.22em] text-text/70 uppercase md:hidden"
 				datetime={isoDate}>{formattedDate}</time
 			>
 		{/if}
@@ -71,7 +71,7 @@
 
 	<div class="col-span-12 min-w-0 md:col-span-4 md:pl-6">
 		<p
-			class="line-clamp-2 text-xs leading-relaxed font-light tracking-wide break-words text-text/60"
+			class="line-clamp-2 text-xs leading-relaxed font-light tracking-wide break-words text-text/75"
 		>
 			{description}
 		</p>
@@ -82,7 +82,7 @@
 	>
 		{#if formattedDate}
 			<time
-				class="hidden text-[10px] font-light tracking-[0.22em] text-text/40 uppercase md:block"
+				class="hidden text-[10px] font-light tracking-[0.22em] text-text/70 uppercase md:block"
 				datetime={isoDate}>{formattedDate}</time
 			>
 		{/if}
@@ -91,7 +91,7 @@
 			<div class="flex flex-wrap gap-2 md:justify-end">
 				{#each tags as tag (tag)}
 					<span
-						class="rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/40"
+						class="rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/70"
 					>
 						{tag}
 					</span>

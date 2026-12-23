@@ -127,7 +127,7 @@
 				href={downloadUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="flex items-center gap-2 rounded-md border border-transparent bg-[var(--accent-clay)] px-7 py-3 text-xs font-light tracking-wider text-bg transition-all hover:opacity-90 active:opacity-80"
+				class="flex min-h-11 items-center gap-2 rounded-md border border-transparent bg-[var(--accent-clay)] px-7 py-3 text-xs font-light tracking-wider text-bg transition-all hover:opacity-90 active:opacity-80 pointer-coarse:min-h-12"
 			>
 				<span>{m.krkr_hero_cta_download()}</span>
 				<span class="icon-[heroicons--arrow-down-tray-20-solid] size-4"></span>
@@ -136,7 +136,7 @@
 				href={githubUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="flex items-center gap-2 rounded-md border border-border bg-fg px-7 py-3 text-xs font-light tracking-wider text-text transition-all hover:border-text"
+				class="flex min-h-11 items-center gap-2 rounded-md border border-border bg-fg px-7 py-3 text-xs font-light tracking-wider text-text transition-all hover:border-text pointer-coarse:min-h-12"
 			>
 				<span>{m.krkr_hero_cta_source()}</span>
 				<span class="icon-[octicon--mark-github-24] size-4"></span>

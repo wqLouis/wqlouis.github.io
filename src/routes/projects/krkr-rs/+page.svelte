@@ -43,20 +43,20 @@
 		<ArchitectureSection />
 		<QuickStartSection />
 
-		<footer class="mt-24 border-t border-border/40 px-6 py-12 md:px-10">
+		<footer class="mt-24 border-t border-border/40 px-6 pt-12 pb-32 md:px-10">
 			<div
 				class="mx-auto flex w-full max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between"
 			>
-				<p class="text-xs font-light tracking-wide text-text/50">
+				<p class="text-xs font-light tracking-wide text-text/70">
 					Developed by
 					<a
 						href="https://github.com/wqLouis"
-						class="border-b border-transparent text-text/70 transition-all hover:border-text"
+						class="border-b border-transparent text-text/70 transition-all hover:border-text pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
 						>wqLouis</a
 					>
 					· {t('krkr_footer_license')}
 				</p>
-				<p class="max-w-md text-[11px] leading-relaxed font-light tracking-wide text-text/40">
+				<p class="max-w-md text-[11px] leading-relaxed font-light tracking-wide text-text/70">
 					{t('krkr_footer_notice')}
 				</p>
 			</div>

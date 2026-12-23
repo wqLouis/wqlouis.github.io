@@ -11,6 +11,13 @@ export const localeLabels: Record<Locale, string> = {
 	zh_hk: '繁'
 };
 
+/** the BCP 47 tag for the document language attribute */
+export const localeHtmlLang: Record<Locale, string> = {
+	en: 'en',
+	zh_cn: 'zh-CN',
+	zh_hk: 'zh-HK'
+};
+
 function createLocaleStore() {
 	const { subscribe, set } = writable<Locale>(getLocale() as Locale);
 

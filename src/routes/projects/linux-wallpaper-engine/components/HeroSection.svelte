@@ -22,7 +22,7 @@
 		<div class="flex flex-wrap items-center justify-center gap-3">
 			{#each badges as badge (badge)}
 				<span
-					class="rounded-full border border-border/60 px-3 py-1 text-[10px] font-light tracking-[0.22em] text-text/45 uppercase"
+					class="rounded-full border border-border/60 px-3 py-1 text-[10px] font-light tracking-[0.22em] text-text/70 uppercase"
 				>
 					{badge}
 				</span>
@@ -35,13 +35,13 @@
 			<span class="text-[var(--accent-clay)]">Linux</span> Wallpaper Engine
 		</h1>
 
-		<p class="max-w-xl text-xs leading-relaxed font-light tracking-wide text-text/60">
+		<p class="max-w-xl text-xs leading-relaxed font-light tracking-wide text-text/75">
 			{m.linuxwallpaperengine_hero_description()}
 		</p>
 
 		<div class="flex flex-wrap items-center justify-center gap-4">
 			<button
-				class="flex items-center gap-2 rounded-md border border-transparent bg-accent px-7 py-3 text-xs font-light tracking-wider text-bg transition-all hover:opacity-90 active:opacity-80"
+				class="flex min-h-11 items-center gap-2 rounded-md border border-transparent bg-accent px-7 py-3 text-xs font-light tracking-wider text-bg transition-all hover:opacity-90 active:opacity-80 pointer-coarse:min-h-12"
 				onclick={() =>
 					document.getElementById('installation')?.scrollIntoView({ behavior: 'smooth' })}
 			>
@@ -52,7 +52,7 @@
 				href={githubUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="flex items-center gap-2 rounded-md border border-border bg-fg px-7 py-3 text-xs font-light tracking-wider text-text transition-all hover:border-text"
+				class="flex min-h-11 items-center gap-2 rounded-md border border-border bg-fg px-7 py-3 text-xs font-light tracking-wider text-text transition-all hover:border-text pointer-coarse:min-h-12"
 			>
 				<span>{m.linuxwallpaperengine_hero_github()}</span>
 				<span class="icon-[octicon--mark-github-24] size-4"></span>

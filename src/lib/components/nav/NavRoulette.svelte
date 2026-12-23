@@ -16,12 +16,12 @@
 	const ROOT_FROM = 180;
 	const ROOT_TO = 270;
 	/** the radius of the second ring — it is centred on the language button (px) */
-	const SUB_R = 58;
+	const SUB_R = 72;
 	/** the second ring is a short arc above the language button */
 	const SUB_FROM = 210;
 	const SUB_TO = 290;
 	/** the band the second ring answers in (px) */
-	const SUB_BAND = [40, 78];
+	const SUB_BAND = [54, 94];
 
 	let { onopen, sheetopen = false }: { onopen: () => void; sheetopen?: boolean } = $props();
 
@@ -266,11 +266,20 @@
 			// a hold that turns into a scroll is not a hold
 			if (Math.hypot(event.clientX - startX, event.clientY - startY) > 12) {
 				clearTimeout(holdTimer);
+				pressing = false;
 			}
 			return;
 		}
 		track(event.clientX, event.clientY);
 	}
+
+	/* while the wheel is open the page beneath it stays still */
+	$effect(() => {
+		if (!open) return;
+		const block = (event: TouchEvent) => event.preventDefault();
+		window.addEventListener('touchmove', block, { passive: false });
+		return () => window.removeEventListener('touchmove', block);
+	});
 
 	function onPointerUp(event: PointerEvent) {
 		if (!pressing) return;
@@ -338,7 +347,7 @@
 	chosen by the device and not by the orientation: a phone turned sideways
 	is still a phone, and the bar does not fit in a phone held sideways.
 -->
-<div class="pointer-events-none fixed inset-0 z-95 hidden pointer-coarse:block">
+<div class="pointer-events-none fixed inset-0 z-95 hidden pointer-coarse:block" inert={!open}>
 	<!-- the scrim: it comes up with the wheel, and it takes a tap to close it -->
 	<button
 		type="button"
@@ -397,7 +406,7 @@
 			onclick={() => pickLocale(item.id)}
 		>
 			<span
-				class="flex size-9 items-center justify-center rounded-full border bg-fg text-xs font-light tracking-wider text-text/70 shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-colors duration-150 {on
+				class="flex size-11 items-center justify-center rounded-full border bg-fg text-xs font-light tracking-wider text-text/70 shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-colors duration-150 {on
 					? 'border-text/45 text-text'
 					: 'border-border'}"
 			>
@@ -412,7 +421,10 @@
 	type="button"
 	aria-label={t('common_nav_menu')}
 	title={t('common_nav_menu')}
-	class="pointer-events-auto fixed z-100 hidden touch-none items-center justify-center rounded-full border border-border bg-fg text-text/70 shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-colors duration-150 select-none active:bg-accent/10 pointer-coarse:flex {sheetopen
+	aria-haspopup="dialog"
+	aria-expanded={sheetopen}
+	inert={sheetopen}
+	class="pointer-events-auto fixed z-100 hidden touch-pan-y items-center justify-center rounded-full border border-border bg-fg text-text/70 shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-colors duration-150 select-none active:bg-accent/10 pointer-coarse:flex {sheetopen
 		? 'pointer-events-none opacity-0'
 		: ''}"
 	style="width: {FAB}px; height: {FAB}px; right: calc({INSET}px + env(safe-area-inset-right, 0px)); bottom: calc({INSET}px + env(safe-area-inset-bottom, 0px));"
@@ -420,6 +432,10 @@
 	onpointermove={onPointerMove}
 	onpointerup={onPointerUp}
 	onpointercancel={onPointerCancel}
+	onclick={(event) => {
+		// keyboard and assistive tech activate a button with a click, not a pointer
+		if (event.detail === 0 && !sheetopen) onopen();
+	}}
 >
 	<span class="icon-[heroicons--squares-2x2] size-5"></span>
 </button>

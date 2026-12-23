@@ -37,19 +37,19 @@
 			<div class="mt-6">
 				<div class="overflow-hidden rounded-lg border border-border bg-fg">
 					<div class="flex items-center justify-between border-b border-border/40 px-5 py-3">
-						<span class="text-[10px] font-light tracking-[0.22em] text-text/40 uppercase">
+						<span class="text-[10px] font-light tracking-[0.22em] text-text/70 uppercase">
 							{m.linuxwallpaperengine_aur_title()}
 						</span>
 						<span class="size-1.5 rounded-full bg-[var(--accent-sand)]"></span>
 					</div>
 					<pre
-						class="overflow-x-auto bg-[var(--accent-pine)] px-5 py-4 font-mono text-xs leading-relaxed text-[#f7f2e8]">{aurCommands.join(
+						class="overflow-x-auto bg-[var(--accent-pine)] px-5 py-4 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-[#f7f2e8]">{aurCommands.join(
 							'\n'
 						)}</pre>
 				</div>
 			</div>
 
-			<p class="mt-4 text-xs leading-relaxed font-light tracking-wide text-text/60">
+			<p class="mt-4 text-xs leading-relaxed font-light tracking-wide text-text/75">
 				{m.linuxwallpaperengine_aur_hint()}
 				<code
 					class="rounded-sm border border-border/40 px-1.5 py-0.5 font-mono text-[11px] text-text/70"
@@ -66,20 +66,20 @@
 			</h3>
 			<div class="mt-4 h-px w-full bg-border/60"></div>
 
-			<p class="mt-6 text-xs leading-relaxed font-light tracking-wide text-text/60">
+			<p class="mt-6 text-xs leading-relaxed font-light tracking-wide text-text/75">
 				{m.linuxwallpaperengine_source_dependencies()}
 			</p>
 
 			<div class="mt-4">
 				<div class="overflow-hidden rounded-lg border border-border bg-fg">
 					<div class="flex items-center justify-between border-b border-border/40 px-5 py-3">
-						<span class="text-[10px] font-light tracking-[0.22em] text-text/40 uppercase">
+						<span class="text-[10px] font-light tracking-[0.22em] text-text/70 uppercase">
 							{m.linuxwallpaperengine_source_title()}
 						</span>
 						<span class="size-1.5 rounded-full bg-[var(--accent-sand)]"></span>
 					</div>
 					<pre
-						class="overflow-x-auto bg-[var(--accent-pine)] px-5 py-4 font-mono text-xs leading-relaxed text-[#f7f2e8]">{sourceCommands.join(
+						class="overflow-x-auto bg-[var(--accent-pine)] px-5 py-4 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-[#f7f2e8]">{sourceCommands.join(
 							'\n'
 						)}</pre>
 				</div>
@@ -89,7 +89,7 @@
 		<!-- ── the .pkg notice ──────────────────────────────────────── -->
 		<div class="mt-12 md:mt-16" use:reveal={{ delay: 220 }}>
 			<div class="rounded-lg border border-border bg-fg/60 px-5 py-4">
-				<p class="text-xs leading-relaxed font-light tracking-wide text-text/60">
+				<p class="text-xs leading-relaxed font-light tracking-wide text-text/75">
 					{m.linuxwallpaperengine_pkg_hint()}
 					<code
 						class="rounded-sm border border-border/40 px-1.5 py-0.5 font-mono text-[11px] text-text/70"

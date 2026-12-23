@@ -7,6 +7,6 @@
 		class="m-auto flex cursor-default flex-col gap-4 p-12 text-center text-lg font-light tracking-wider text-text"
 	>
 		<span>什麼都沒有 :(</span>
-		<span class="text-sm text-text/50">{page.status} {page.error?.message}</span>
+		<span class="text-sm text-text/70">{page.status} {page.error?.message}</span>
 	</div>
 </main>

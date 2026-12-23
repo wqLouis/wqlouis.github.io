@@ -568,9 +568,9 @@
 				aria-label={m.main_tech_zoom_in()}
 				onclick={() => zoomBy(0.2)}
 				onpointerdown={(event) => event.stopPropagation()}
-				class="flex size-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-bg text-sm text-text/60 transition-all hover:border-text hover:text-text"
+				class="flex size-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-bg text-text/75 transition-all hover:border-text hover:text-text pointer-coarse:size-11"
 			>
-				+
+				<span class="icon-[heroicons--plus-20-solid] size-4"></span>
 			</button>
 			<button
 				type="button"
@@ -578,9 +578,9 @@
 				aria-label={m.main_tech_zoom_out()}
 				onclick={() => zoomBy(-0.2)}
 				onpointerdown={(event) => event.stopPropagation()}
-				class="flex size-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-bg text-sm text-text/60 transition-all hover:border-text hover:text-text"
+				class="flex size-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-bg text-text/75 transition-all hover:border-text hover:text-text pointer-coarse:size-11"
 			>
-				−
+				<span class="icon-[heroicons--minus-20-solid] size-4"></span>
 			</button>
 			<button
 				type="button"
@@ -588,15 +588,22 @@
 				aria-label={m.main_tech_reset_view()}
 				onclick={resetView}
 				onpointerdown={(event) => event.stopPropagation()}
-				class="flex size-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-bg text-[11px] text-text/60 transition-all hover:border-text hover:text-text"
+				class="flex size-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-bg text-[11px] text-text/75 transition-all hover:border-text hover:text-text pointer-coarse:size-11"
 			>
-				⟲
+				<span class="icon-[heroicons--arrow-path-20-solid] size-4"></span>
 			</button>
 		</div>
 	</div>
 
-	<p class="mt-2 text-right text-xs font-light tracking-wide text-text/50">
+	<p
+		class="mt-2 hidden text-right text-xs font-light tracking-wide text-text/70 pointer-fine:block"
+	>
 		{m.main_tech_drag_hint()}
+	</p>
+	<p
+		class="mt-2 text-right text-xs font-light tracking-wide text-text/70 pointer-coarse:block pointer-fine:hidden"
+	>
+		{m.main_tech_touch_hint()}
 	</p>
 
 	<!-- the same information, in plain text, for the screen readers -->

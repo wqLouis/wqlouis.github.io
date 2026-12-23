@@ -171,9 +171,10 @@ No font size exceeds 32px. Hierarchy is communicated through weight, spacing, an
 
 A fluid-centered layout with generous whitespace. Content is constrained to a comfortable reading width (max ~1200px on desktop). The 8px grid provides rhythm.
 
-- **Section spacing:** 96px (xl) — abundant vertical breathing room between major content blocks.
+- **Section spacing:** 64px on a phone, 96px (xl) on a desk — abundant vertical breathing room between major content blocks.
+- **Home section headers:** the title sits on the column's left edge; a hairline runs from the title to the right edge on a desk and below it on a phone. Sections scroll with a little breathing room above them.
 - **Card grids:** 1 column mobile, 2 tablet, 3 desktop — clean proportional grids.
-- **Margins:** 32px on desktop, 16px on mobile.
+- **Margins:** 20px on a phone, 32px on a desk.
 - **Whitespace is a feature.** Empty areas are not gaps to fill — they are intentional pauses.
 
 ## Elevation & Depth
@@ -227,10 +228,10 @@ The project and blog indexes share one visual language with the project detail p
 
 - **Shell** (`PageShell.svelte`) — the page wrapper: `min-h-screen w-full bg-bg text-text`, a `mx-auto w-full max-w-6xl px-6 py-20 md:px-10 md:py-28` content column, and the krkr-rs typeface override (`Helvetica Neue, Helvetica, Arial, Inter, system-ui, sans-serif`) together with its `#d76b3f` / `#f8f6f0` selection colours.
 - **Header** (`PageHeader.svelte`) — the round back button (`size-9 rounded-full bg-text text-bg`, `hover:opacity-80`) and the title alone (`text-2xl md:text-3xl font-light tracking-wider`), closed by the hairline divider (`h-px w-full bg-border/60`). No kicker, no subtitle, no count: the list explains itself, the page only names itself.
-- **Row** (`EntryRow.svelte`) — one row component for both lists, a hairline table row and never a card: `group grid grid-cols-12 items-center gap-y-2 border-b border-border/50 py-6 transition-colors hover:bg-fg/50 md:gap-y-0 md:py-8`. The clay index (`text-[11px] tracking-[0.18em] tabular-nums`) leads, the title carries the clay hover (`group-hover:text-[var(--accent-clay)]`), the description is clamped to two lines (`line-clamp-2 text-xs leading-relaxed text-text/60`) and the tags are pills (`rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] tracking-widest text-text/40`). The date is micro meta on the right.
-- **Footer** (`PageFooter.svelte`) — `border-t border-border/40 pt-8 pb-16 md:pt-12 md:pb-0` with a `flex flex-col gap-4 md:flex-row md:items-center md:justify-between` inner row: the "built with" line on the left (`text-xs font-light tracking-wide text-text/50`) and a short notice on the right (`text-[11px] leading-relaxed text-text/40`). It sits inside the centred column, so title, list and footer read as one block.
+- **Row** (`EntryRow.svelte`) — one row component for both lists, a hairline table row and never a card: `group grid grid-cols-12 items-center gap-y-2 border-b border-border/50 py-6 transition-colors hover:bg-fg/50 md:gap-y-0 md:py-8`. The clay index (`text-[11px] tracking-[0.18em] tabular-nums`) leads, the title carries the clay hover (`group-hover:text-[var(--accent-clay)]`), the description is clamped to two lines (`line-clamp-2 text-xs leading-relaxed text-text/75`) and the tags are pills (`rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] tracking-widest text-text/70`). The date is micro meta on the right.
+- **Footer** (`PageFooter.svelte`) — `border-t border-border/40 pt-8 pb-16 md:pt-12 md:pb-0` with a `flex flex-col gap-4 md:flex-row md:items-center md:justify-between` inner row: the "built with" line on the left (`text-xs font-light tracking-wide text-text/70`) and a short notice on the right (`text-[11px] leading-relaxed text-text/70`). It sits inside the centred column, so title, list and footer read as one block.
 
-- **Return button** (`src/lib/components/ReturnButton.svelte`) — one component for every "back" affordance on the site (list pages, the krkr-rs hero, the blog post header). It is a 36px inverted circle (`rounded-full bg-text text-bg`) that on hover extends to the right into a pill: the border takes the text colour (`hover:border-text`), the background falls back to the page default (`hover:bg-bg`) and the word "return" slides out (`opacity-0 group-hover:opacity-100`). The width animates through `max-w-9 → hover:max-w-28`, so nothing jumps.
+- **Return button** (`src/lib/components/ReturnButton.svelte`) — one component for every "back" affordance on the site (list pages, the krkr-rs hero, the blog post header). It is a 36px inverted circle on a mouse and 44px on a touch screen (`rounded-full bg-text text-bg`) that on hover extends to the right into a pill: the border takes the text colour (`hover:border-text`), the background falls back to the page default (`hover:bg-bg`) and the word "return" slides out (`opacity-0 group-hover:opacity-100`). The width animates through `max-w-9 → hover:max-w-28`, so nothing jumps.
 - **Placeholder** (`EmptyState.svelte`) — an empty list says nothing at all: it is a band of diagonal clay stripes (`repeating-linear-gradient(45deg, transparent 0 14px, var(--accent-clay) 14px 15px)`) that fades out at both edges and sits on a `my-12` band. The stripes wipe in from the left when the page opens. No box, no icon, no words.
 
 **Rules**
@@ -249,7 +250,7 @@ The project and blog indexes share one visual language with the project detail p
 
 The projects section of the front page is one plain grid (`src/lib/components/main/project-grid.svelte`) — one column on a phone, two on a tablet, three on a desktop, with a `gap-8` between the cards.
 
-- The section never grows wider than the page: it sits in the same `w-[70vw]` column as the education and commercial sections, so its title lines up with the sections above it and the page never scrolls sideways.
+- The section never grows wider than the page: it sits in the same `w-[70vw]` column as the education and commercial sections — capped at `max-w-5xl` so the three cards keep their proportion on a large monitor instead of stretching — so its title lines up with the sections above it and the page never scrolls sideways.
 - The card (`src/lib/components/main/card.svelte`) is a flat frame on the swiss grid: a `h-44` preview, the index in the corner, the name, a clamped two-line description, the stack as pills and the arrow in the top-right.
 - A project without a preview shows its monogram on the swiss grid instead of an empty photo box, so no card looks unfinished. The grid is the same for every card, with or without a picture.
 - Hover stays quiet: the border darkens, the title turns clay and the arrow moves a hair to the corner. Nothing scales, nothing lifts, nothing casts a shadow.
@@ -300,18 +301,30 @@ The site has one navigation with two faces. The face is chosen by the device, no
 
 ### The front page on a phone
 
-- Every section is one column with a 20px margin on each side, so nothing ever leaves the screen. From `md` up the sections go back to the `70vw` column they share on a desk.
+- Every section is one column with a 20px margin on each side, so nothing ever leaves the screen. From `md` up the sections go back to the `70vw` column they share on a desk, capped at `max-w-5xl` so cards never outgrow their 320px width on a large monitor.
 - The section titles all stand on the same left edge, on a phone as well as on a desk.
 - The timelines keep their rule and their dots, but their text wraps instead of running off the side.
 - The hero measures itself: below `sm` the greeting drops to 24px and the avatar to 64px, so the two stand next to each other on one line instead of the avatar floating away from a wrapped greeting.
 - Nothing is scaled down or hidden to make a phone fit. The content is the same, it is only given a narrower column.
 
+### List and project pages on a phone
+
+- The list keeps its hairline rows; below `sm` each row stacks title, description, pills and the action, and the whole row stays the tap target.
+- The project detail pages keep the same content and the same narrow 20px gutter as the front page. There is no second, shortened mobile copy.
+- **The krkr-rs architecture diagram turns into a list below `lg`.** The 1080-unit drawing only exists on a desk; a phone gets the four layers as a plain vertical list with the pinned composition root at the end, and tapping a layer opens its description, type, units and flow in place. The diagram's physics does not run when the drawing is hidden.
+- **Command blocks wrap on a phone.** Long build commands fold onto the next line instead of hiding their tail behind a sideways scroll; on a desk the block still scrolls if it needs to.
+- **The footers keep room for the navigation.** The last line never sits under the wheel button or the bar; the page reserves at least 128px at the bottom.
+- **The sheet is a modal.** It locks the page behind it, moves focus into the panel, keeps Tab inside, returns focus to the wheel button on close, and scrolls the locales into view when the expanded language list is taller than a short screen.
+- **The wheel lets the page scroll past it.** A swipe that starts on the closed button scrolls the page and opens nothing; holding still opens the wheel and locks the page while the finger slides.
+- Interactive text links in the footer and document body keep a 44px hit area on touch without changing their type size.
+
 ### Rules
 
 - The wheel is a phone affordance. It only exists on a touch device and it is never shown where there is room for the bar.
-- Every face is at least 40px across and no two of them overlap, from a 320px phone to a phone held sideways.
+- Every face is at least 40px across and no two of them overlap, from a 320px phone to a phone held sideways. The root faces are 44px; the three locale faces are 44px on a 90px arc around the language face.
 - Nothing in the wheel or the sheet is scaled or lifted; the one soft shadow the bar has always had is all the depth there is.
-- The safe area is respected: the button keeps 20px from the edge plus the system inset.
+- The safe area is respected: the button keeps 20px from the edge plus the system inset, the sheet respects the bottom and side insets, and the viewport uses `viewport-fit=cover`.
+- Muted ink never drops below 70% opacity for small text and 75% for body copy — in either theme — so every label, tag and footer line clears 4.5:1. `text-border` is a border colour, never a text colour.
 
 ### Still to do
 
@@ -319,4 +332,5 @@ The mobile standard is written one surface at a time.
 
 - **Navigation** — done.
 - **Front page** — done.
-- **List pages and project pages** — next. Every list page and every detail page has to be read on a phone before it counts as done.
+- **List pages and project pages** — done, read on 320px, 390px, 768px, 844px landscape and 1440px.
+- **Blog detail** — read on a phone: the fixed side rail is put away below `xl` and a thin reading-progress line sits under the sticky header; code blocks and tables wrap inside the column.

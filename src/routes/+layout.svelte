@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import BottomNav from '$lib/components/nav/BottomNav.svelte';
-	import { locale } from '$lib/stores/locale-store';
+	import { locale, localeHtmlLang } from '$lib/stores/locale-store';
 	import { theme } from '$lib/stores/theme-store';
 	import { onMount } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
@@ -20,6 +20,11 @@
 
 	onMount(() => {
 		theme.initialize();
+	});
+
+	// the document language follows the selected locale
+	$effect(() => {
+		document.documentElement.lang = localeHtmlLang[$locale];
 	});
 
 	afterNavigate(() => {

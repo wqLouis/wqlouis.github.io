@@ -37,11 +37,16 @@
 					triggerClass="size-8 hover:bg-accent/10 active:bg-accent/20"
 				>
 					<span class="text-xs font-light tracking-wider">{localeLabels[$locale]}</span>
-					{#snippet menu()}
+					{#snippet menu(close)}
 						{#each locales as loc (loc)}
 							<button
 								type="button"
-								onclick={() => selectLocale(loc)}
+								role="menuitemradio"
+								aria-checked={loc === $locale}
+								onclick={() => {
+									selectLocale(loc);
+									close();
+								}}
 								class="rounded-md px-3 py-1.5 text-xs font-light tracking-wider whitespace-nowrap transition-all hover:bg-accent/10 active:bg-accent/20 {loc ===
 								$locale
 									? 'border border-border'

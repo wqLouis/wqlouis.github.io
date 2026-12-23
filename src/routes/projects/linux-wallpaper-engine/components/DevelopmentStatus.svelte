@@ -59,14 +59,14 @@
 						<span
 							class="text-[11px] font-light tracking-[0.18em] uppercase {item.status === 'wip'
 								? 'text-[var(--accent-clay)]'
-								: 'text-text/30'}"
+								: 'text-text/70'}"
 						>
 							{labels[item.status]}
 						</span>
 					</div>
 
 					<div class="col-span-9 md:col-span-10 md:pl-6">
-						<p class="text-xs leading-relaxed font-light tracking-wide text-text/60">
+						<p class="text-xs leading-relaxed font-light tracking-wide text-text/75">
 							{item.text}
 						</p>
 					</div>
@@ -94,7 +94,7 @@
 					</div>
 
 					<div class="col-span-9 md:col-span-10 md:pl-6">
-						<p class="text-xs leading-relaxed font-light tracking-wide text-text/60">{issue}</p>
+						<p class="text-xs leading-relaxed font-light tracking-wide text-text/75">{issue}</p>
 					</div>
 				</div>
 			{/each}
@@ -113,11 +113,11 @@
 					class="group grid grid-cols-12 items-center gap-y-2 border-b border-border/50 py-6 transition-colors hover:bg-fg/50 md:gap-y-0 md:py-8"
 				>
 					<div class="col-span-3 md:col-span-2">
-						<span class="text-[11px] font-light tracking-[0.18em] text-text/30 uppercase">[i]</span>
+						<span class="text-[11px] font-light tracking-[0.18em] text-text/70 uppercase">[i]</span>
 					</div>
 
 					<div class="col-span-9 md:col-span-10 md:pl-6">
-						<p class="text-xs leading-relaxed font-light tracking-wide text-text/60">{item}</p>
+						<p class="text-xs leading-relaxed font-light tracking-wide text-text/75">{item}</p>
 					</div>
 				</div>
 			{/each}
@@ -131,21 +131,21 @@
 					href="https://www.rust-lang.org/"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/40 transition-all hover:border-text hover:text-text"
+					class="relative rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/70 transition-all after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:border-text hover:text-text"
 					>Rust</a
 				>
 				<a
 					href="https://github.com/gfx-rs/wgpu"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/40 transition-all hover:border-text hover:text-text"
+					class="relative rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/70 transition-all after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:border-text hover:text-text"
 					>Wgpu</a
 				>
 				<a
 					href="https://www.vulkan.org/"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/40 transition-all hover:border-text hover:text-text"
+					class="relative rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/70 transition-all after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:border-text hover:text-text"
 					>Vulkan</a
 				>
 			</div>
@@ -153,7 +153,7 @@
 				href="https://github.com/wqLouis/linux-wallpaperengine"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex items-center gap-2 text-[11px] font-light tracking-[0.18em] text-text/70 uppercase transition-colors hover:text-[var(--accent-clay)]"
+				class="inline-flex items-center gap-2 text-[11px] font-light tracking-[0.18em] text-text/70 uppercase transition-colors hover:text-[var(--accent-clay)] pointer-coarse:min-h-11"
 			>
 				{m.linuxwallpaperengine_view_on_github()}
 				<span class="icon-[heroicons--arrow-top-right-on-square-20-solid] size-3.5"></span>

@@ -85,17 +85,19 @@
 	style="width: {progress.current * 100}%"
 ></div>
 
-<main class="flex h-auto w-full flex-col overflow-clip bg-bg text-text">
+<main class="flex h-auto w-full flex-col overflow-clip bg-bg pb-32 text-text">
 	<section class="mx-auto flex h-screen w-full flex-col" id="home">
 		<div bind:this={stage} class="relative mx-auto mt-[42vh] mb-auto flex cursor-default">
 			<div class="mx-2 my-auto sm:mx-4">
-				<span
+				<h1
 					class="hero-fly hero-fly-right inline-block text-2xl font-light tracking-wider sm:text-3xl"
-					style="--d: 780ms">{m.main_hero_greeting()}</span
+					style="--d: 780ms"
 				>
+					{m.main_hero_greeting()}
+				</h1>
 				<br />
 				<span
-					class="hero-fly hero-fly-right inline-block text-sm font-light tracking-wide text-border"
+					class="hero-fly hero-fly-right inline-block text-sm font-light tracking-wide text-text/70"
 					style="--d: 900ms">{m.main_hero_tagline()}</span
 				>
 			</div>
@@ -116,31 +118,43 @@
 			</div>
 		</div>
 		<button
-			class="mx-auto mb-18 flex size-8 cursor-pointer items-center justify-center rounded-sm border border-border transition-all hover:border-text active:border-2 active:border-text"
+			class="mx-auto mb-18 flex size-11 cursor-pointer items-center justify-center rounded-sm border border-border transition-all hover:border-text active:border-2 active:border-text"
 			onclick={() => {
-				document.getElementById('tech-stacks')?.scrollIntoView({ behavior: 'smooth' });
+				document.getElementById('tech-stacks')?.scrollIntoView({
+					behavior: prefersReducedMotion.current ? 'auto' : 'smooth'
+				});
 			}}
 			title="To next section"
+			aria-label="To next section"
 		>
-			<span class="icon-[heroicons--arrow-down] bg-text/50"></span>
+			<span class="icon-[heroicons--arrow-down] size-4 bg-text/70"></span>
 		</button>
 	</section>
 
 	<section
-		class="mx-auto flex h-auto min-h-max w-full max-w-[1240px] flex-col px-5"
+		class="mx-auto mt-16 flex h-auto min-h-max w-full scroll-mt-8 flex-col px-5 md:mt-24 md:w-[70vw] md:max-w-5xl md:scroll-mt-12 md:px-0"
 		id="tech-stacks"
 	>
-		<div class="my-8 mr-auto text-2xl font-light tracking-wider">
-			{m.main_section_tech_stacks()}
+		<div class="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+			<h2 class="text-2xl font-light tracking-wider">
+				{m.main_section_tech_stacks()}
+			</h2>
+			<div class="h-px w-full bg-border/60 md:mb-3 md:flex-1"></div>
 		</div>
 		<TechGraph />
 	</section>
 
-	<section class="mx-auto mt-8 flex w-full flex-col px-5 md:w-[70vw] md:px-0" id="edu">
-		<div class="mr-auto text-2xl font-light tracking-wider md:ml-8">
-			{m.main_section_education()}
+	<section
+		class="mx-auto mt-16 flex w-full scroll-mt-8 flex-col px-5 md:mt-24 md:w-[70vw] md:max-w-5xl md:scroll-mt-12 md:px-0"
+		id="edu"
+	>
+		<div class="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+			<h2 class="text-2xl font-light tracking-wider">
+				{m.main_section_education()}
+			</h2>
+			<div class="h-px w-full bg-border/60 md:mb-3 md:flex-1"></div>
 		</div>
-		<div class="relative mx-4 mt-8 flex flex-col gap-6 md:mx-16">
+		<div class="relative mx-4 flex flex-col gap-6 md:mx-16">
 			<!-- the root of the timeline -->
 			<div class="flex w-8 shrink-0 items-center justify-center">
 				<div
@@ -161,7 +175,7 @@
 				</div>
 				<div class="my-auto min-w-0 text-sm font-light tracking-wide">
 					<div class="text-base">{m.main_education_ee_title()}</div>
-					<div class="text-xs text-text/60">{m.main_education_ee_desc()}</div>
+					<div class="text-xs text-text/75">{m.main_education_ee_desc()}</div>
 				</div>
 			</div>
 			<div class="flex">
@@ -172,17 +186,23 @@
 				</div>
 				<div class="my-auto min-w-0 text-sm font-light tracking-wide">
 					<div class="text-base">{m.main_education_cde_title()}</div>
-					<div class="text-xs text-text/60">{m.main_education_cde_desc()}</div>
+					<div class="text-xs text-text/75">{m.main_education_cde_desc()}</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="mx-auto mt-8 flex w-full flex-col px-5 md:w-[70vw] md:px-0" id="commercial">
-		<div class="mr-auto text-2xl font-light tracking-wider md:ml-8">
-			{m.main_section_commercial()}
+	<section
+		class="mx-auto mt-16 flex w-full scroll-mt-8 flex-col px-5 md:mt-24 md:w-[70vw] md:max-w-5xl md:scroll-mt-12 md:px-0"
+		id="commercial"
+	>
+		<div class="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+			<h2 class="text-2xl font-light tracking-wider">
+				{m.main_section_commercial()}
+			</h2>
+			<div class="h-px w-full bg-border/60 md:mb-3 md:flex-1"></div>
 		</div>
-		<div class="relative mx-4 mt-8 flex flex-col gap-6 md:mx-16">
+		<div class="relative mx-4 flex flex-col gap-6 md:mx-16">
 			<div class="absolute inset-y-0 left-4 w-px -translate-x-1/2 bg-border"></div>
 			<div class="flex">
 				<div class="flex w-8 shrink-0 items-center justify-center">
@@ -192,7 +212,7 @@
 				</div>
 				<div class="my-auto min-w-0 text-sm font-light tracking-wide">
 					<div class="text-base">{m.main_commercial_rightpick_title()}</div>
-					<div class="text-xs text-text/60">{m.main_commercial_rightpick_description()}</div>
+					<div class="text-xs text-text/75">{m.main_commercial_rightpick_description()}</div>
 				</div>
 			</div>
 			<div class="flex">
@@ -204,25 +224,34 @@
 				<div class="my-auto min-w-0 text-sm font-light tracking-wide">
 					<div class="flex min-w-0 flex-col">
 						<div class="text-base">{m.main_commercial_eduai_title()}</div>
-						<div class="text-xs text-text/60">{m.main_commercial_eduai_description()}</div>
-						<div class="mt-1 text-xs text-text/40 italic">{m.main_commercial_eduai_note()}</div>
+						<div class="text-xs text-text/75">{m.main_commercial_eduai_description()}</div>
+						<div class="mt-1 text-xs text-text/70 italic">{m.main_commercial_eduai_note()}</div>
 					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section id="projects" class="mx-auto mt-8 flex w-full flex-col px-5 md:w-[70vw] md:px-0">
-		<div class="mr-auto mb-8 text-2xl font-light tracking-wider md:ml-8">
-			{m.main_section_projects()}
+	<section
+		id="projects"
+		class="mx-auto mt-16 flex w-full scroll-mt-8 flex-col px-5 md:mt-24 md:w-[70vw] md:max-w-5xl md:scroll-mt-12 md:px-0"
+	>
+		<div class="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+			<h2 class="text-2xl font-light tracking-wider">
+				{m.main_section_projects()}
+			</h2>
+			<div class="h-px w-full bg-border/60 md:mb-3 md:flex-1"></div>
 		</div>
 		<ProjectGrid />
 	</section>
 
-	<section id="findme" class="mx-auto mt-8 flex w-full flex-col px-5 md:w-[70vw] md:px-0">
+	<section
+		id="findme"
+		class="mx-auto mt-16 flex w-full scroll-mt-8 flex-col px-5 md:mt-24 md:w-[70vw] md:max-w-5xl md:scroll-mt-12 md:px-0"
+	>
 		<div class="mx-auto mb-16 text-center">
 			<a
-				class="my-2 inline-flex items-center gap-2 border-b border-transparent text-sm font-light tracking-wide text-text/60 transition-all hover:border-text"
+				class="my-2 inline-flex min-h-11 items-center gap-2 border-b border-transparent text-sm font-light tracking-wide text-text/75 transition-all hover:border-text"
 				title="github"
 				href="https://github.com/wqLouis"
 				target="_blank"
@@ -232,7 +261,7 @@
 			</a>
 			<br />
 			<a
-				class="my-2 inline-flex items-center gap-2 border-b border-transparent text-sm font-light tracking-wide text-text/60 transition-all hover:border-text"
+				class="inline-flex min-h-11 items-center gap-2 border-b border-transparent text-sm font-light tracking-wide text-text/75 transition-all hover:border-text"
 				title="mail"
 				href="mailto:wql-louis@outlook.com"
 			>
@@ -242,7 +271,7 @@
 		</div>
 	</section>
 
-	<span class="mx-5 mb-4 text-center text-xs font-light tracking-wide text-text/50"
+	<span class="mx-5 mb-4 text-center text-xs font-light tracking-wide text-text/70"
 		>{m.main_footer_built_with()}</span
 	>
 </main>

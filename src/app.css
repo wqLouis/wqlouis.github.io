@@ -38,10 +38,17 @@ body {
 	::selection {
 		background: color-mix(in srgb, var(--accent) 25%, transparent);
 	}
+
+	/* keyboard focus stays drawn in ink, never in a browser default blue */
+	:where(a, button, [role='button'], summary, [tabindex]):focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: 2px;
+	}
 }
 
 @layer base {
 	:root {
+		color-scheme: light;
 		/* ── Light: "Paper & Ink" (sumi-e / rice paper) ─────────────────── */
 		/* Neutral rice-paper ground */
 		--background: #f7f5f1;
@@ -61,6 +68,7 @@ body {
 	}
 
 	.dark {
+		color-scheme: dark;
 		/* ── Dark: Catppuccin Mocha ──────────────────────────────────────── */
 		/* base */
 		--background: #1e1e2e;

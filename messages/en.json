@@ -22,6 +22,7 @@
 	"main_tech_zoom_out": "Zoom out",
 	"main_tech_reset_view": "Reset view",
 	"main_tech_drag_hint": "Drag with the mouse to pan · buttons to zoom",
+	"main_tech_touch_hint": "Use the buttons to zoom",
 	"main_see_more": "See More",
 	"main_see_less": "See Less",
 	"main_section_education": "Education",

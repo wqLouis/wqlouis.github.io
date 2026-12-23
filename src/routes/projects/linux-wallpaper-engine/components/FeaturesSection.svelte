@@ -61,7 +61,7 @@
 					<track kind="captions" />
 
 					Your browser does not support the video tag.
-					<a href={videoUrl} class="border-b border-text/50 text-text/60">Download</a>
+					<a href={videoUrl} class="border-b border-text/50 text-text/75">Download</a>
 				</video>
 			</div>
 		</div>
@@ -106,7 +106,7 @@
 					</div>
 
 					<div class="col-span-12 md:col-span-7 md:pl-6">
-						<p class="text-xs leading-relaxed font-light tracking-wide text-text/60">
+						<p class="text-xs leading-relaxed font-light tracking-wide text-text/75">
 							{feature.desc}
 						</p>
 					</div>
@@ -175,7 +175,7 @@
 
 		<div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-12">
 			<div class="md:col-span-4" use:reveal>
-				<p class="text-xs leading-relaxed font-light tracking-wide text-text/60">
+				<p class="text-xs leading-relaxed font-light tracking-wide text-text/75">
 					{m.linuxwallpaperengine_usage_command()}
 				</p>
 			</div>
@@ -183,13 +183,13 @@
 			<div class="md:col-span-8" use:reveal={{ delay: 120 }}>
 				<div class="overflow-hidden rounded-lg border border-border bg-fg">
 					<div class="flex items-center justify-between border-b border-border/40 px-5 py-3">
-						<span class="text-[10px] font-light tracking-[0.22em] text-text/40 uppercase">
+						<span class="text-[10px] font-light tracking-[0.22em] text-text/70 uppercase">
 							{m.linuxwallpaperengine_usage_title()}
 						</span>
 						<span class="size-1.5 rounded-full bg-[var(--accent-sand)]"></span>
 					</div>
 					<pre
-						class="overflow-x-auto bg-[var(--accent-pine)] px-5 py-4 font-mono text-xs leading-relaxed text-[#f7f2e8]">{usageCommand}</pre>
+						class="overflow-x-auto bg-[var(--accent-pine)] px-5 py-4 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-[#f7f2e8]">{usageCommand}</pre>
 				</div>
 			</div>
 		</div>

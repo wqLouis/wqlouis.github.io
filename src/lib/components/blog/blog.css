@@ -138,7 +138,7 @@
 	font-size: 0.6875rem;
 	font-weight: 400;
 	color: var(--color-text);
-	opacity: 0.5;
+	opacity: 0.8;
 	padding: 0.5rem 1rem;
 	background-color: var(--color-fg);
 	border-bottom: 1px solid var(--color-border);
@@ -159,7 +159,7 @@
 	border: 1px solid var(--color-border);
 	background-color: var(--color-fg);
 	color: var(--color-text);
-	opacity: 0.6;
+	opacity: 0.85;
 	cursor: pointer;
 	transition: all 0.2s ease;
 }
@@ -187,12 +187,12 @@
 .blog-content .token.doctype,
 .blog-content .token.cdata {
 	color: var(--color-text);
-	opacity: 0.4;
+	opacity: 0.7;
 }
 
 .blog-content .token.punctuation {
 	color: var(--color-text);
-	opacity: 0.5;
+	opacity: 0.7;
 }
 
 .blog-content .token.property,
@@ -203,7 +203,7 @@
 .blog-content .token.symbol,
 .blog-content .token.deleted {
 	color: var(--color-text);
-	opacity: 0.7;
+	opacity: 0.85;
 }
 
 .blog-content .token.selector,
@@ -213,34 +213,34 @@
 .blog-content .token.builtin,
 .blog-content .token.inserted {
 	color: var(--color-text);
-	opacity: 0.75;
+	opacity: 0.85;
 }
 
 .blog-content .token.operator,
 .blog-content .token.entity,
 .blog-content .token.url {
 	color: var(--color-text);
-	opacity: 0.65;
+	opacity: 0.8;
 }
 
 .blog-content .token.atrule,
 .blog-content .token.attr-value,
 .blog-content .token.keyword {
 	color: var(--color-text);
-	opacity: 0.8;
+	opacity: 0.9;
 }
 
 .blog-content .token.function,
 .blog-content .token.class-name {
 	color: var(--color-text);
-	opacity: 0.75;
+	opacity: 0.85;
 }
 
 .blog-content .token.regex,
 .blog-content .token.important,
 .blog-content .token.variable {
 	color: var(--color-text);
-	opacity: 0.7;
+	opacity: 0.85;
 }
 
 .blog-content blockquote {
@@ -309,5 +309,16 @@
 	.blog-content {
 		font-size: 0.9375rem;
 		line-height: 1.7;
+	}
+
+	/* long commands wrap on a phone instead of hiding behind a sideways scroll */
+	.blog-content pre code {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.blog-content table {
+		display: block;
+		overflow-x: auto;
 	}
 }

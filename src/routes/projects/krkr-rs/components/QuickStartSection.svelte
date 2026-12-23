@@ -25,14 +25,14 @@
 
 		<div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-12">
 			<div class="md:col-span-4" use:reveal>
-				<p class="text-xs leading-relaxed font-light tracking-wide text-text/60">
+				<p class="text-xs leading-relaxed font-light tracking-wide text-text/75">
 					{m.krkr_build_note()}
 				</p>
 				<a
 					href="https://github.com/wqLouis/krkr-rs/tree/master/docs"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="mt-5 inline-flex items-center gap-2 text-[11px] font-light tracking-[0.18em] text-text/70 uppercase transition-colors hover:text-[var(--accent-clay)]"
+					class="mt-5 inline-flex items-center gap-2 text-[11px] font-light tracking-[0.18em] text-text/70 uppercase transition-colors hover:text-[var(--accent-clay)] pointer-coarse:min-h-11"
 				>
 					{m.krkr_docs_title()}
 					<span class="icon-[heroicons--arrow-top-right-on-square-20-solid] size-3.5"></span>
@@ -46,13 +46,13 @@
 						class="overflow-hidden rounded-lg border border-border bg-fg"
 					>
 						<div class="flex items-center justify-between border-b border-border/40 px-5 py-3">
-							<span class="text-[10px] font-light tracking-[0.22em] text-text/40 uppercase">
+							<span class="text-[10px] font-light tracking-[0.22em] text-text/70 uppercase">
 								{step.label}
 							</span>
 							<span class="size-1.5 rounded-full bg-[var(--accent-sand)]"></span>
 						</div>
 						<pre
-							class="overflow-x-auto bg-[var(--accent-pine)] px-5 py-4 font-mono text-xs leading-relaxed text-[#f7f2e8]">{step.code}</pre>
+							class="overflow-x-auto bg-[var(--accent-pine)] px-5 py-4 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-[#f7f2e8]">{step.code}</pre>
 					</div>
 				{/each}
 			</div>

@@ -39,6 +39,7 @@
 	     without a picture look deliberate instead of empty -->
 	<div
 		class="relative flex h-44 shrink-0 items-center justify-center overflow-hidden border-b border-border/40"
+		aria-hidden="true"
 	>
 		<div
 			class="pointer-events-none absolute inset-0 opacity-45"
@@ -49,7 +50,7 @@
 
 		{#if index}
 			<span
-				class="absolute top-3 left-4 text-[10px] font-light tracking-[0.22em] text-text/30 tabular-nums"
+				class="absolute top-3 left-4 text-[10px] font-light tracking-[0.22em] text-text/70 tabular-nums"
 			>
 				{index}
 			</span>
@@ -59,13 +60,12 @@
 			<img
 				src={image}
 				alt=""
-				class="relative size-full transition-transform duration-500 ease-out group-hover:scale-105 {fit ===
-				'contain'
-					? 'object-contain p-8'
-					: 'object-cover'}"
+				loading="lazy"
+				decoding="async"
+				class="relative size-full {fit === 'contain' ? 'object-contain p-8' : 'object-cover'}"
 			/>
 		{:else}
-			<span class="relative text-5xl font-light tracking-tight text-text/25 select-none">
+			<span class="relative text-5xl font-light tracking-tight text-text/55 select-none">
 				{monogram}
 			</span>
 		{/if}
@@ -80,12 +80,12 @@
 				{cardTitle}
 			</h3>
 			<span
-				class="icon-[heroicons--arrow-up-right-20-solid] size-4 shrink-0 text-text/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-clay)]"
+				class="icon-[heroicons--arrow-up-right-20-solid] size-4 shrink-0 text-text/70 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-clay)]"
 			></span>
 		</div>
 
 		{#if description}
-			<p class="line-clamp-2 text-xs leading-relaxed font-light tracking-wide text-text/60">
+			<p class="line-clamp-2 text-xs leading-relaxed font-light tracking-wide text-text/75">
 				{description}
 			</p>
 		{/if}
@@ -94,7 +94,7 @@
 			<div class="mt-auto flex flex-wrap gap-1.5">
 				{#each tags as tag (tag)}
 					<span
-						class="rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/40"
+						class="rounded-full border border-border/60 px-2.5 py-0.5 text-[10px] font-light tracking-widest text-text/70"
 					>
 						{tag}</span
 					>

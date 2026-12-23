@@ -48,7 +48,7 @@
 					</div>
 
 					<div class="col-span-12 md:col-span-7 md:pl-6">
-						<p class="text-xs leading-relaxed font-light tracking-wide text-text/60">
+						<p class="text-xs leading-relaxed font-light tracking-wide text-text/75">
 							{feature.desc}
 						</p>
 					</div>
